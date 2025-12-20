@@ -18,6 +18,7 @@ public class LivroController {
     @Autowired
     private LivroRepository repository;
 
+    // cadastrar um novo livro no banco
     @PostMapping
     @Transactional
     public ResponseEntity<DadosDetalhamentoLivro> cadastrar(@RequestBody @Valid DadosCadastroLivro dados, UriComponentsBuilder uriBuilder){
@@ -31,10 +32,11 @@ public class LivroController {
     // Prioriza a lista de acordo com a disponibilidade dele e é ordenada pelo título.
     @GetMapping
     public ResponseEntity<Page<DadosListagemLivro>> listar(@PageableDefault(size = 10, sort = {"disponivel", "titulo"})Pageable paginacao){
-        var pagina = repository.findAll(paginacao).map(DadosListagemLivro::new);
+        var pagina = repository.findAllByAtivoTrue(paginacao).map(DadosListagemLivro::new);
         return ResponseEntity.ok(pagina);
     }
 
+    //exclui o livro com id informado
     @DeleteMapping("/{id}")
     @Transactional
     public ResponseEntity excluir(@PathVariable Long id){

@@ -36,6 +36,15 @@ public class LivroController {
         return ResponseEntity.ok(pagina);
     }
 
+    // Atualiza alguma valor no BD
+    @PutMapping
+    @Transactional
+    public ResponseEntity<DadosDetalhamentoLivro> atualizar(@RequestBody @Valid DadosAtualizacaoLivro dados){
+        var livro = repository.getReferenceById(dados.id());
+        livro.atualizar(dados);
+        return ResponseEntity.ok(new DadosDetalhamentoLivro(livro));
+    }
+
     //exclui o livro com id informado
     @DeleteMapping("/{id}")
     @Transactional

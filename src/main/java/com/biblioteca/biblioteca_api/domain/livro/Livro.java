@@ -44,4 +44,32 @@ public class Livro {
         this.ativo = false;
     }
 
+
+    public void atualizar(DadosAtualizacaoLivro dados){
+        if(dados.titulo() != null && !dados.titulo().isBlank()){
+            this.titulo = dados.titulo();
+        }
+
+        if(dados.autor() != null && !dados.autor().isBlank()){
+            this.autor = dados.autor();
+        }
+
+        if(dados.isbn() != null && !dados.isbn().isBlank()){
+            this.isbn = dados.isbn();
+        }
+
+        if (dados.anoPublicacao() != null && dados.anoPublicacao() > 1000) {
+            this.anoPublicacao = dados.anoPublicacao();
+        }
+
+        if(dados.editora() != null && !dados.editora().isBlank()) {
+            this.editora = dados.editora();
+        }
+
+        if(dados.categoria() != null && !dados.categoria().isBlank()) {
+            this.categoria = dados.categoria();
+        }
+
+    }
+
 }

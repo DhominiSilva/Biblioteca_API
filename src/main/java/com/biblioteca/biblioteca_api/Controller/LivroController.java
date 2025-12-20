@@ -35,6 +35,12 @@ public class LivroController {
         return ResponseEntity.ok(pagina);
     }
 
-
+    @DeleteMapping("/{id}")
+    @Transactional
+    public ResponseEntity excluir(@PathVariable Long id){
+        var livro = repository.getReferenceById(id);
+        livro.excluir();
+        return ResponseEntity.noContent().build();
+    }
 
 }

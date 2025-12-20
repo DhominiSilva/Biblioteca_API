@@ -4,12 +4,14 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
 @Table(name = "livro")
 @Entity
 @Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class Livro {
@@ -24,6 +26,7 @@ public class Livro {
     private String categoria;
     private Boolean disponivel;
     private LocalDate dataCadastro;
+    private Boolean ativo;
 
     public Livro(DadosCadastroLivro dados) {
         this.titulo = dados.titulo();
@@ -34,5 +37,11 @@ public class Livro {
         this.categoria = dados.categoria();
         this.disponivel = true;
         this.dataCadastro = LocalDate.now();
+        this.ativo = true;
     }
+
+    public void excluir(){
+        this.ativo = false;
+    }
+
 }

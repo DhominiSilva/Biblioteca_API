@@ -1,12 +1,12 @@
 package com.biblioteca.biblioteca_api.Controller;
 
-import com.biblioteca.biblioteca_api.domain.livro.DadosCadastroLivro;
-import com.biblioteca.biblioteca_api.domain.livro.DadosDetalhamentoLivro;
-import com.biblioteca.biblioteca_api.domain.livro.Livro;
-import com.biblioteca.biblioteca_api.domain.livro.LivroRepository;
+import com.biblioteca.biblioteca_api.domain.livro.*;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -27,5 +27,14 @@ public class LivroController {
         var uri = uriBuilder.path("/livro/{id}").buildAndExpand(livro.getId()).toUri();
         return ResponseEntity.created(uri).body(new DadosDetalhamentoLivro(livro));
     }
+
+    // Prioriza a lista de acordo com a disponibilidade dele e é ordenada pelo título.
+    @GetMapping
+    public ResponseEntity<Page<DadosListagemLivro>> listar(@PageableDefault(size = 10, sort = {"disponivel", "titulo"})Pageable paginacao){
+        var pagina = repository.findAll(paginacao).map(DadosListagemLivro::new);
+        return ResponseEntity.ok(pagina);
+    }
+
+
 
 }

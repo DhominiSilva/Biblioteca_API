@@ -1,6 +1,7 @@
 package com.biblioteca.biblioteca_api.Controller;
 
-import com.biblioteca.biblioteca_api.domain.livro.*;
+import com.biblioteca.biblioteca_api.domain.book.*;
+import com.biblioteca.biblioteca_api.domain.repository.BookRepository;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,36 +14,36 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 @RestController
 @RequestMapping("/livro")
-public class LivroController {
+public class BookController {
 
     @Autowired
-    private LivroRepository repository;
+    private BookRepository repository;
 
     // cadastrar um novo livro no banco
     @PostMapping
     @Transactional
-    public ResponseEntity<DadosDetalhamentoLivro> cadastrar(@RequestBody @Valid DadosCadastroLivro dados, UriComponentsBuilder uriBuilder){
-        var livro = new Livro(dados);
+    public ResponseEntity<ResponseDTO> cadastrar(@RequestBody @Valid RegistrationDTO dados, UriComponentsBuilder uriBuilder){
+        var livro = new Book(dados);
         repository.save(livro);
 
         var uri = uriBuilder.path("/livro/{id}").buildAndExpand(livro.getId()).toUri();
-        return ResponseEntity.created(uri).body(new DadosDetalhamentoLivro(livro));
+        return ResponseEntity.created(uri).body(new ResponseDTO(livro));
     }
 
     // Prioriza a lista de acordo com a disponibilidade dele e é ordenada pelo título.
     @GetMapping
-    public ResponseEntity<Page<DadosListagemLivro>> listar(@PageableDefault(size = 10, sort = {"disponivel", "titulo"})Pageable paginacao){
-        var pagina = repository.findAllByAtivoTrue(paginacao).map(DadosListagemLivro::new);
+    public ResponseEntity<Page<ListingDTO>> listar(@PageableDefault(size = 10, sort = {"disponivel", "titulo"})Pageable paginacao){
+        var pagina = repository.findAllByAtivoTrue(paginacao).map(ListingDTO::new);
         return ResponseEntity.ok(pagina);
     }
 
     // Atualiza alguma valor no BD
     @PutMapping
     @Transactional
-    public ResponseEntity<DadosDetalhamentoLivro> atualizar(@RequestBody @Valid DadosAtualizacaoLivro dados){
+    public ResponseEntity<ResponseDTO> atualizar(@RequestBody @Valid UpdateDTO dados){
         var livro = repository.getReferenceById(dados.id());
         livro.atualizar(dados);
-        return ResponseEntity.ok(new DadosDetalhamentoLivro(livro));
+        return ResponseEntity.ok(new ResponseDTO(livro));
     }
 
     //exclui o livro com id informado

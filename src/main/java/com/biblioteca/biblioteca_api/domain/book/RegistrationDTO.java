@@ -1,9 +1,9 @@
-package com.biblioteca.biblioteca_api.domain.livro;
+package com.biblioteca.biblioteca_api.domain.book;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public record DadosCadastroLivro(
+public record RegistrationDTO(
 
         @NotBlank
         String titulo,

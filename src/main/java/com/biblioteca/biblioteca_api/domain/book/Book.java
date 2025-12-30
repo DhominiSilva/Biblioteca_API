@@ -1,4 +1,4 @@
-package com.biblioteca.biblioteca_api.domain.livro;
+package com.biblioteca.biblioteca_api.domain.book;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -14,7 +14,7 @@ import java.time.LocalDate;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Livro {
+public class Book {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -28,7 +28,7 @@ public class Livro {
     private LocalDate dataCadastro;
     private Boolean ativo;
 
-    public Livro(DadosCadastroLivro dados) {
+    public Book(RegistrationDTO dados) {
         this.titulo = dados.titulo();
         this.autor = dados.autor();
         this.isbn = dados.isbn();
@@ -45,7 +45,7 @@ public class Livro {
     }
 
 
-    public void atualizar(DadosAtualizacaoLivro dados){
+    public void atualizar(UpdateDTO dados){
         if(dados.titulo() != null && !dados.titulo().isBlank()){
             this.titulo = dados.titulo();
         }

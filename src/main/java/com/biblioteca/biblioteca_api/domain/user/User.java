@@ -3,8 +3,8 @@ package com.biblioteca.biblioteca_api.domain.user;
 import jakarta.persistence.*;
 import lombok.*;
 
-@Table(name = "/user")
-@Entity
+@Table(name = "usuario")
+@Entity(name = "user")
 @Getter
 @Setter
 @AllArgsConstructor
@@ -19,6 +19,7 @@ public class User {
 
     private String password;
 
+    @Enumerated(EnumType.STRING) // obriga a salvar o role como uma string no BD ao inves de 0-1
     private UserRole role;
 
     public User(String login, String password, UserRole role) {

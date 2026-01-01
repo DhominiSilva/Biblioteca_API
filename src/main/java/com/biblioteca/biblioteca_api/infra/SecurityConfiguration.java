@@ -30,6 +30,8 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/register").permitAll()
                         .requestMatchers(HttpMethod.POST, "/livro").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/livro").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/livro").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)

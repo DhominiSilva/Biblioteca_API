@@ -2,6 +2,7 @@ package com.biblioteca.biblioteca_api.Controller;
 
 import com.biblioteca.biblioteca_api.domain.book.*;
 import com.biblioteca.biblioteca_api.domain.repository.BookRepository;
+import com.biblioteca.biblioteca_api.service.book.RentService;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +19,9 @@ public class BookController {
 
     @Autowired
     private BookRepository repository;
+
+    @Autowired
+    private RentService rentService;
 
     // cadastrar um novo livro no banco
     @PostMapping
@@ -53,6 +57,20 @@ public class BookController {
         var livro = repository.getReferenceById(id);
         livro.excluir();
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/rent/id/{id}")
+    @Transactional
+    public ResponseEntity rentById(@PathVariable Long id){
+        rentService.rentById(id);
+        return ResponseEntity.ok("Livro alugado com sucesso!");
+    }
+
+    @PutMapping("/rent/titulo/{titulo}")
+    @Transactional
+    public ResponseEntity rentByTitulo(@PathVariable String titulo){
+        rentService.rentByTitulo(titulo);
+        return ResponseEntity.ok("Livro alugado com sucesso!");
     }
 
 }

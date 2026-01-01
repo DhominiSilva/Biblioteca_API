@@ -1,4 +1,4 @@
-package com.biblioteca.biblioteca_api.service;
+package com.biblioteca.biblioteca_api.service.authentication;
 
 import com.biblioteca.biblioteca_api.domain.repository.AuthenticationRepository;
 import org.springframework.beans.factory.annotation.Autowired;

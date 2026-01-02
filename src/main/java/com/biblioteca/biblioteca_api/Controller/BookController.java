@@ -36,7 +36,7 @@ public class BookController {
 
     // Prioriza a lista de acordo com a disponibilidade dele e é ordenada pelo título.
     @GetMapping
-    public ResponseEntity<Page<ListingDTO>> listar(@PageableDefault(size = 10, sort = {"disponivel", "titulo"})Pageable paginacao){
+    public ResponseEntity<Page<ListingDTO>> listar(@PageableDefault(page = 0, size = 10, sort = {"disponivel", "titulo"})Pageable paginacao){
         var pagina = repository.findAllByAtivoTrue(paginacao).map(ListingDTO::new);
         return ResponseEntity.ok(pagina);
     }

@@ -32,6 +32,7 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/livro").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/livro").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/livro").hasRole("ADMIN")
+                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)

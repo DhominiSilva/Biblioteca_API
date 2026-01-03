@@ -1,10 +1,7 @@
 package com.biblioteca.biblioteca_api.Controller;
 
 import com.biblioteca.biblioteca_api.domain.repository.AuthenticationRepository;
-import com.biblioteca.biblioteca_api.domain.user.AuthenticationDTO;
-import com.biblioteca.biblioteca_api.domain.user.LoginResponseDTO;
-import com.biblioteca.biblioteca_api.domain.user.RegisterDTO;
-import com.biblioteca.biblioteca_api.domain.user.User;
+import com.biblioteca.biblioteca_api.domain.user.*;
 import com.biblioteca.biblioteca_api.infra.TokenService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,7 +42,7 @@ public class AuthenticationController {
         if(repository.findByLogin(data.login()) != null) return ResponseEntity.badRequest().build();
 
         var encryptedPassword = new BCryptPasswordEncoder().encode(data.password());
-        var user = new User(data.login(), encryptedPassword, data.role());
+        var user = new User(data.login(), encryptedPassword);
         repository.save(user);
 
         return ResponseEntity.ok().build();

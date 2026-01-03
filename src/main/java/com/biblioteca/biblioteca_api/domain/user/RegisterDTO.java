@@ -8,9 +8,6 @@ public record RegisterDTO(
         String login,
 
         @NotBlank
-        String password,
-
-        @NotNull
-        UserRole role
+        String password
 ) {
 }

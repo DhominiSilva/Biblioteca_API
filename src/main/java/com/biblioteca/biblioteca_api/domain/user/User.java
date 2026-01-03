@@ -28,10 +28,10 @@ public class User implements UserDetails {
     @Enumerated(EnumType.STRING) // obriga a salvar o role como uma string no BD ao inves de 0-1
     private UserRole role;
 
-    public User(String login, String password, UserRole role) {
+    public User(String login, String password) {
         this.login = login;
         this.password = password;
-        this.role = role;
+        this.role = UserRole.USER;
     }
 
     @Override

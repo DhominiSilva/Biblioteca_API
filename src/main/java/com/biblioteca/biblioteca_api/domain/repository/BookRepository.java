@@ -27,7 +27,7 @@ public interface BookRepository extends JpaRepository<Book,Long> {
     @Modifying
     @Transactional
     @Query("UPDATE Book l SET l.disponivel = false WHERE l.titulo = :titulo AND l.disponivel = true")
-    int rentkByTitulo(String titulo);
+    int rentByTitulo(String titulo);
 
 
 }

@@ -17,7 +17,7 @@ public class RentService {
     }
 
     public void rentByTitulo(String titulo) {
-        var byTitulo = repository.rentkByTitulo(titulo);
+        var byTitulo = repository.rentByTitulo(titulo);
         if(repository.findByTitulo(titulo) == null) throw new RuntimeException("Livro não encontrado");
         if (byTitulo == 0) throw new RuntimeException("Livro já está alugado");
 

@@ -1,0 +1,54 @@
+/* Formatando o login */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #333333;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    background-image: url('../image/1.png');
+}
+
+#login-container{
+    background-color: gray;
+}
+
+#coroa{
+    width: 100%;
+    height: 100px;
+}
+
+#login-form{
+    background-color: purple;
+    mask-image: radial-gradient(circle at 20px 20px, transparent 20px, black 21px);
+    mask-position: -20px -20px;
+    height: 350px;
+    padding: 7%;
+}
+
+#login-form h2{
+    font-family: 'Playfair Display', serif;
+}
+
+.login input{
+    background-color: #06352F;
+    margin-top: 7%;
+    width: 100%;
+    padding: 3%;
+    border-radius: 15px;
+    border: none;
+    outline: none;
+    font-weight: bold;
+}
+
+::placeholder {
+    color: white;          /* Escolha a cor */
+    font-weight: 600;       /* Deixa o texto mais grosso */
+    opacity: 1;             /* Obrigatório no Firefox para a cor aparecer 100% */
+}

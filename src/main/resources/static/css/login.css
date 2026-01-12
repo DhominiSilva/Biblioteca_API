@@ -12,7 +12,7 @@ body{
     display: flex;
     justify-content: center; /* Centraliza horizontalmente */
     align-items: center; /* Centraliza verticalmente */
-    background-image: url('../image/1.png');
+    background-image: url('../image/plado-de-fundo.png');
 }
 
 #coroa{

@@ -4,24 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registrar usuario</title>
+
+    <link rel="stylesheet" href="css/login.css">
+
 </head>
 <body>
 
-    <form action="">
+    <div id="tamanho-form">
+        <img src="image/coroa.png" alt="coroa" id="coroa">
+        <div id="login-form">
 
-        <h2>Registrar usuário</h2>
+            <h2>Registrar usuário</h2>
+            <form>
 
-        <div class="register">
-            <input type="text" placeholder="Nome de usuário:" required>
+                <div class="login">
+                    <input type="text" placeholder="Nome de usuário:" required>
+                </div>
+
+                <div class="login">
+                    <input type="password" placeholder="Senha:" required>
+                </div>
+
+                <div class="botoes">
+                    <button type="submit" id="submit" >Registrar</button>
+                </div>
+
+            </form>
+
+            <img src="./image/decoracao-login.png" alt="">
+
+
         </div>
-
-        <div class="register">
-            <input type="password" placeholder="Senha:" required>
-        </div>
-
-        <button type="submit">Registrar</button>
-
-    </form>
+    </div>
+    
     
 </body>
 </html>
